@@ -29,10 +29,11 @@ describe("R34 sign in shell hints", () => {
     expect(withOriginHints(shell, "")).toBe(shell);
   });
 
-  it("HTML documents carry no-transform, keeping their directives", () => {
-    expect(htmlCacheControl("no-cache")).toBe("no-cache, no-transform");
-    expect(htmlCacheControl()).toBe("no-cache, no-transform");
+  it("HTML documents keep their caching directives and stay compressible", () => {
+    expect(htmlCacheControl("no-cache")).toBe("no-cache");
+    expect(htmlCacheControl()).toBe("no-cache");
     expect(htmlCacheControl("no-cache, no-transform")).toBe("no-cache, no-transform");
+    expect(htmlCacheControl("no-cache")).not.toContain("no-transform");
     expect(BRAND_CACHE).toMatch(/max-age=31536000/);
   });
 });
