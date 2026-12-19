@@ -6,6 +6,10 @@ version. Round dates are UTC. Rounds 1 to 9 were reconstructed from `git log` af
 boundaries are approximate; from round 10 on, this file is updated in the same release.
 
 
+## Compressed HTML responses (2026-12-20)
+
+- **HTML compression**: Removed `no-transform` from the cache-control header on HTML documents. The token stopped Cloudflare compressing HTML, so the homepage was served at 165 KB instead of about 34 KB. The caching directives are otherwise unchanged (`no-cache`), so HTML is still revalidated on every request.
+
 ## Forms Engine v2, Phone-First Lead CRM, Founder Pricing and QA Polish (2026-12-15)
 
 - **Forms Engine v2 and Multiplayer Studio**: Shipped migration `0209_forms_v2_engine.sql` with 36 block types, 3-mode Studio (Doc `/`, Cinema/Typescale with WCAG 4.5:1 guard, `@xyflow/react` Logic DAG + zero-quota Simulator), Yjs `DocRoom` live co-editing, version history + 90-day Trash, Unified Code-Split Renderer with offline retry & spam shield, 6-mode Embed SDK + Email Q1 HTML generator, durable 5-step HMAC webhook retry ladder, `pdf-lib` single-submission PDFs, Stripe Connect payment blocks, Post-Submit Action Graph (Lead, Booking, Quote/Invoice, Contract/E-Sign, Client Portal, Table Sync), and 1-click Competitor Importer.
