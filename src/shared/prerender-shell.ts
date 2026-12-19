@@ -74,9 +74,9 @@ export function withOriginHints(html: string, hints: string): string {
 /** R34: cache rule for /brand/* (provider logos and marks, not hashed, but they do not change). */
 export const BRAND_CACHE = "public, max-age=31536000, stale-while-revalidate=604800";
 
-/** R34: HTML documents carry no-transform, so the edge never injects scripts of its own into them (CSP would block them and log a console error). */
+/** HTML documents keep their caching directives as given. R34 added no-transform here to stop the edge injecting scripts, but it also stopped Cloudflare compressing HTML, so the page went out at 165 KB instead of about 34 KB. */
 export function htmlCacheControl(base = "no-cache"): string {
-  return /\bno-transform\b/.test(base) ? base : `${base}, no-transform`;
+  return base;
 }
 
 /** Pages whose code (the auth chunk) the sign in shell preloads. Kept in step with lib/auth-providers.ts. */
